@@ -271,7 +271,7 @@ def check_step_by_step(steps_list: list[str]) -> CheckResult:
                 is_correct=False,
                 user_answer=step,
                 correct_answer='Parse xatosi',
-                recommendation=f'"{step}" ni parse qilib bo\'lmadi.',
+                recommendation=f'"{step}" ni parse qilib bolmadi.',
             )
         parsed_steps.append(parsed)
 
@@ -282,9 +282,10 @@ def check_step_by_step(steps_list: list[str]) -> CheckResult:
         prev = parsed_steps[i - 1]
         curr = parsed_steps[i]
         is_equiv = simplify(prev - curr) == 0
-        step_results.append(
-            f"Qadam {i} → {i+1}: {'✓ To\'g\'ri' if is_equiv else '✗ Xato!'}"
-        )
+        correct_mark = "✓ To'g'ri"
+        wrong_mark = "✗ Xato!"
+        mark = correct_mark if is_equiv else wrong_mark
+        step_results.append(f"Qadam {i} → {i+1}: {mark}")
         if not is_equiv and error_at is None:
             error_at = i + 1
 
