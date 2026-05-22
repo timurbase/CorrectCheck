@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+
+{% block title %}Differensial tenglama — CorrectCheck{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2><i class="bi bi-infinity"></i> Differensial tenglama tekshiruvi</h2>
+    <p>Differensial tenglamani kiriting va yechimingizni tekshiring.</p>
+</div>
+
+<div class="card-custom p-4">
+    <form method="post">
+        {% csrf_token %}
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label">Differensial tenglama (= 0 shaklida)</label>
+                <input type="text" name="expression" class="form-control" placeholder="Masalan: f(x).diff(x) - 2*f(x)" required>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Sizning yechimingiz</label>
+                <input type="text" name="user_answer" class="form-control" placeholder="Masalan: C1*exp(2*x)" required>
+            </div>
+        </div>
+        <button type="submit" class="btn btn-primary-custom mt-3">
+            <i class="bi bi-check-lg"></i> Tekshirish
+        </button>
+    </form>
+</div>
+
+{% if result %}
+<div class="result-card {% if result.is_correct %}result-correct{% else %}result-incorrect{% endif %}">
+    {% for step in result.steps %}
+    <div class="step-item">
+        <div class="math-display">\({{ step }}\)</div>
+    </div>
+    {% endfor %}
+
+    {% if result.recommendation %}
+    <div class="recommendation-box mt-3">
+        <i class="bi bi-lightbulb"></i> <strong>Tavsiya:</strong> {{ result.recommendation }}
+    </div>
+    {% endif %}
+</div>
+{% endif %}
+
+<div class="card-custom p-4 mt-4">
+    <h6><i class="bi bi-lightbulb"></i> Namunalar (10 ta):</h6>
+    <div class="table-responsive">
+        <table class="table table-sm table-bordered mb-0">
+            <thead class="table-light">
+                <tr><th>#</th><th>Differensial tenglama</th><th>Yechim</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>1</td><td><code>f(x).diff(x) - f(x)</code></td><td><code>C1*exp(x)</code></td></tr>
+                <tr><td>2</td><td><code>f(x).diff(x) - 2*f(x)</code></td><td><code>C1*exp(2*x)</code></td></tr>
+                <tr><td>3</td><td><code>f(x).diff(x) + f(x)</code></td><td><code>C1*exp(-x)</code></td></tr>
+                <tr><td>4</td><td><code>f(x).diff(x) - x</code></td><td><code>x**2/2 + C1</code></td></tr>
+                <tr><td>5</td><td><code>f(x).diff(x) - 3*x**2</code></td><td><code>x**3 + C1</code></td></tr>
+                <tr><td>6</td><td><code>f(x).diff(x,2) + f(x)</code></td><td><code>C1*sin(x) + C2*cos(x)</code></td></tr>
+                <tr><td>7</td><td><code>f(x).diff(x,2) - f(x)</code></td><td><code>C1*exp(x) + C2*exp(-x)</code></td></tr>
+                <tr><td>8</td><td><code>f(x).diff(x) - x*f(x)</code></td><td><code>C1*exp(x**2/2)</code></td></tr>
+                <tr><td>9</td><td><code>f(x).diff(x) + 2*x*f(x)</code></td><td><code>C1*exp(-x**2)</code></td></tr>
+                <tr><td>10</td><td><code>f(x).diff(x) - cos(x)</code></td><td><code>sin(x) + C1</code></td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        if (window.MathJax) MathJax.typesetPromise();
+    });
+</script>
+{% endblock %}

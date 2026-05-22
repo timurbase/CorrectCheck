@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+
+{% block title %}Haqida — CorrectCheck{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2><i class="bi bi-info-circle"></i> CorrectCheck haqida</h2>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="card-custom p-4">
+            <h4 style="font-weight: 700;">Loyiha haqida</h4>
+            <p>
+                <strong>CorrectCheck</strong> — matematik masalalarni avtomatik tekshiruvchi tizim. Talabalar va o'qituvchilar
+                uchun mo'ljallangan bo'lib, kiritilgan matematik yechimlarni bosqichma-bosqich tahlil qiladi,
+                xato qilingan qadamni aniqlaydi va to'g'ri natijani ko'rsatadi.
+            </p>
+
+            <h5 class="mt-4" style="font-weight: 700;">Texnologiyalar</h5>
+            <div class="row g-2 mt-2">
+                <div class="col-auto"><span class="badge bg-primary p-2">Django</span></div>
+                <div class="col-auto"><span class="badge bg-success p-2">SymPy</span></div>
+                <div class="col-auto"><span class="badge bg-info p-2">MathJax</span></div>
+                <div class="col-auto"><span class="badge bg-warning text-dark p-2">Chart.js</span></div>
+                <div class="col-auto"><span class="badge bg-secondary p-2">Bootstrap 5</span></div>
+                <div class="col-auto"><span class="badge bg-dark p-2">SQLite</span></div>
+            </div>
+
+            <h5 class="mt-4" style="font-weight: 700;">Matematik imkoniyatlar</h5>
+            <ul>
+                <li>Algebraik ifodalarni tekshirish va soddalashtirish</li>
+                <li>Tenglamalarni yechish va yechimni tekshirish</li>
+                <li>Hosila (derivativ) hisoblash va tekshirish</li>
+                <li>Noaniq integral hisoblash va tekshirish</li>
+                <li>Bosqichma-bosqich yechimni analiz qilish</li>
+                <li>Xato qilingan qadamni aniqlash</li>
+                <li>Funksiyalar grafigini chizish</li>
+                <li>Differensial tenglamalar (bazaviy)</li>
+                <li>Matematik tavsiyalar chiqarish</li>
+            </ul>
+
+            <h5 class="mt-4" style="font-weight: 700;">Maqsad</h5>
+            <p>
+                Tizimning asosiy maqsadi — talabalar va foydalanuvchilarga matematik masalalarni mustaqil
+                tekshirish imkoniyatini berish. Noto'g'ri bosqichlarni aniqlash orqali o'rganish jarayonini
+                samaraliroq qilish.
+            </p>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card-custom p-4">
+            <h5 style="font-weight: 700;">Startup modeli</h5>
+            <p class="text-muted small">Kelajakdagi integratsiya imkoniyatlari:</p>
+            <ul class="small">
+                <li>Moodle</li>
+                <li>Google Classroom</li>
+                <li>Edu platformalar</li>
+                <li>Online test tizimlari</li>
+                <li>AI tutor sistemalari</li>
+            </ul>
+
+            <h6 class="mt-3" style="font-weight: 700;">Mijozlar</h6>
+            <ul class="small">
+                <li>Universitetlar</li>
+                <li>Maktablar</li>
+                <li>O'quv markazlari</li>
+                <li>Online ta'lim platformalari</li>
+                <li>Talabalar</li>
+            </ul>
+
+            <h6 class="mt-3" style="font-weight: 700;">Daromad modeli</h6>
+            <ul class="small mb-0">
+                <li>Universitetlarga tizim sotish</li>
+                <li>Oylik subscription</li>
+                <li>Premium matematik analiz</li>
+                <li>Online test platformasi integratsiyasi</li>
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}

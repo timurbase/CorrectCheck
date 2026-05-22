@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block title %}Soddalashtirish — CorrectCheck{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2><i class="bi bi-arrow-down-short"></i> Ifodani soddalashtirish</h2>
+    <p>Matematik ifodani kiriting — tizim uni soddalashtiradi, faktorlaydi va yoyadi.</p>
+</div>
+
+<div class="card-custom p-4">
+    <form method="post">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label class="form-label">Ifoda</label>
+            <input type="text" name="expression" class="form-control" placeholder="Masalan: (x+1)**2 - x**2" required>
+        </div>
+        <button type="submit" class="btn btn-primary-custom">
+            <i class="bi bi-arrow-down-short"></i> Soddalashtirish
+        </button>
+    </form>
+</div>
+
+{% if result %}
+<div class="result-card result-correct">
+    <h5 class="mb-3"><i class="bi bi-check-circle"></i> Natijalar</h5>
+    {% for step in result.steps %}
+    <div class="step-item step-correct">
+        <div class="math-display">\({{ step }}\)</div>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+<div class="card-custom p-4 mt-4">
+    <h6><i class="bi bi-lightbulb"></i> Namunalar (10 ta):</h6>
+    <div class="table-responsive">
+        <table class="table table-sm table-bordered mb-0">
+            <thead class="table-light">
+                <tr><th>#</th><th>Ifoda</th><th>Natija</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>1</td><td><code>(x+1)**2 - x**2</code></td><td>2*x + 1</td></tr>
+                <tr><td>2</td><td><code>x**2 - 2*x + 1</code></td><td>(x - 1)**2</td></tr>
+                <tr><td>3</td><td><code>(x**2 - 1)/(x - 1)</code></td><td>x + 1</td></tr>
+                <tr><td>4</td><td><code>sin(x)**2 + cos(x)**2</code></td><td>1</td></tr>
+                <tr><td>5</td><td><code>(a + b)*(a - b)</code></td><td>a**2 - b**2</td></tr>
+                <tr><td>6</td><td><code>x**3 + 3*x**2 + 3*x + 1</code></td><td>(x + 1)**3</td></tr>
+                <tr><td>7</td><td><code>2*x/4</code></td><td>x/2</td></tr>
+                <tr><td>8</td><td><code>x**4 - 1</code></td><td>(x-1)*(x+1)*(x**2+1)</td></tr>
+                <tr><td>9</td><td><code>exp(log(x))</code></td><td>x</td></tr>
+                <tr><td>10</td><td><code>(x**2 + 2*x + 1)/(x + 1)</code></td><td>x + 1</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        if (window.MathJax) MathJax.typesetPromise();
+    });
+</script>
+{% endblock %}

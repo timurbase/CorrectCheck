@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+
+{% block title %}Tenglama tekshiruvi — CorrectCheck{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2><i class="bi bi-calculator"></i> Tenglama yechimini tekshirish</h2>
+    <p>Tenglamani va yechimingizni kiriting.</p>
+</div>
+
+<div class="card-custom p-4">
+    <form method="post">
+        {% csrf_token %}
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label">Tenglama</label>
+                <input type="text" name="expression" class="form-control" placeholder="Masalan: x**2 - 4 = 0" required>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Sizning yechimingiz (vergul bilan ajrating)</label>
+                <input type="text" name="user_answer" class="form-control" placeholder="Masalan: 2, -2" required>
+            </div>
+        </div>
+        <button type="submit" class="btn btn-primary-custom mt-3">
+            <i class="bi bi-check-lg"></i> Tekshirish
+        </button>
+    </form>
+</div>
+
+{% if result %}
+<div class="result-card {% if result.is_correct %}result-correct{% else %}result-incorrect{% endif %}">
+    <div class="text-center">
+        <div class="result-icon">
+            {% if result.is_correct %}
+            <i class="bi bi-check-circle-fill text-success"></i>
+            {% else %}
+            <i class="bi bi-x-circle-fill text-danger"></i>
+            {% endif %}
+        </div>
+        <h4>{% if result.is_correct %}To'g'ri!{% else %}Noto'g'ri{% endif %}</h4>
+    </div>
+
+    {% for step in result.steps %}
+    <div class="step-item {% if result.error_step and forloop.counter == result.error_step %}step-error{% else %}step-correct{% endif %}">
+        <div class="math-display">\({{ step }}\)</div>
+    </div>
+    {% endfor %}
+
+    {% if result.recommendation %}
+    <div class="recommendation-box mt-3">
+        <i class="bi bi-lightbulb"></i> <strong>Tavsiya:</strong> {{ result.recommendation }}
+    </div>
+    {% endif %}
+</div>
+{% endif %}
+
+<div class="card-custom p-4 mt-4">
+    <h6><i class="bi bi-lightbulb"></i> Namunalar (10 ta):</h6>
+    <div class="table-responsive">
+        <table class="table table-sm table-bordered mb-0">
+            <thead class="table-light">
+                <tr><th>#</th><th>Tenglama</th><th>Yechimlar</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>1</td><td><code>x**2 - 4 = 0</code></td><td><code>-2, 2</code></td></tr>
+                <tr><td>2</td><td><code>x**2 - 5*x + 6 = 0</code></td><td><code>2, 3</code></td></tr>
+                <tr><td>3</td><td><code>2*x + 6 = 0</code></td><td><code>-3</code></td></tr>
+                <tr><td>4</td><td><code>x**2 + 1 = 0</code></td><td><code>-I, I</code> (kompleks)</td></tr>
+                <tr><td>5</td><td><code>x**3 - 8 = 0</code></td><td><code>2</code></td></tr>
+                <tr><td>6</td><td><code>x**2 - 2*x - 3 = 0</code></td><td><code>-1, 3</code></td></tr>
+                <tr><td>7</td><td><code>3*x - 9 = 0</code></td><td><code>3</code></td></tr>
+                <tr><td>8</td><td><code>x**2 - 1 = 0</code></td><td><code>-1, 1</code></td></tr>
+                <tr><td>9</td><td><code>x**2 + 4*x + 4 = 0</code></td><td><code>-2</code></td></tr>
+                <tr><td>10</td><td><code>x**2 - 7*x + 12 = 0</code></td><td><code>3, 4</code></td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        if (window.MathJax) MathJax.typesetPromise();
+    });
+</script>
+{% endblock %}

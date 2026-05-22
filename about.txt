@@ -1,0 +1,111 @@
+Siz Senior Django Developer, MathTech Startup Architect va AI-based Verification Systems mutaxassisi sifatida ishlaysiz.
+
+Menga universitet uchun “CorrectCheck — Matematik masalalarni avtomatik tekshiruvchi tizim” nomli startup loyiha yaratishda yordam bering.
+
+MUHIM:
+Loyiha React yoki alohida frontend ishlatmaydi.
+Frontend va backend bir xil Django project ichida bo‘ladi.
+Django Templates asosida ishlab chiqilsin.
+
+Texnologiyalar:
+
+* Backend: Django
+* Frontend: Django Templates
+* UI: HTML, CSS, Bootstrap 5
+* Grafiklar va formula render: Chart.js + MathJax
+* Database: SQLite
+* Deploy: Render yoki Railway
+* Login/Register: kerak emas
+* REST API: kerak emas
+* Mobile app emas
+
+Loyiha maqsadi:
+Talabalar yoki foydalanuvchilar kiritgan matematik masalalarni avtomatik tekshirish, noto‘g‘ri bosqichlarni aniqlash va yechimning korrektligini baholash.
+
+Asosiy funksiyalar:
+
+1. Matematik masalani kiritish
+2. Formula yoki tenglama kiritish
+3. Javobni tekshirish
+4. Bosqichma-bosqich yechimni analiz qilish
+5. Xato qilingan qadamni aniqlash
+6. To‘g‘ri javob bilan solishtirish
+7. Correct / Incorrect natijasini chiqarish
+8. Matematik formulalarni chiroyli render qilish
+9. Grafik orqali funksiyani ko‘rsatish
+10. Tenglamalarni soddalashtirish
+11. Hosila va integral natijalarini tekshirish
+12. Algebraik ifodalarni tekshirish
+13. Differential tenglamalarni bazaviy tekshirish
+14. Matematik tavsiyalar chiqarish
+
+Matematik asos:
+
+* Algebraik tekshiruv
+* Symbolic computation
+* Tenglamalarni transformatsiya qilish
+* Matematik equivalence checking
+* Hosila va integral qoidalari
+* Differensial tenglamalar
+* Matematik mantiq va validatsiya
+
+AI/Math Engine:
+
+* SymPy kutubxonasidan foydalanish
+* Matematik ifodalarni parsing qilish
+* Tenglamalarni symbolic tekshirish
+* Formula equivalence analysis
+
+Startup modeli:
+Mijozlar:
+
+* Universitetlar
+* Maktablar
+* O‘quv markazlari
+* Online ta’lim platformalari
+* Talabalar
+
+Daromad modeli:
+
+* Universitetlarga tizim sotish
+* Oylik subscription
+* Premium matematik analiz
+* Online test platformasi integratsiyasi
+
+Startup imkoniyati:
+Kelajakda:
+
+* Moodle
+* Google Classroom
+* Edu platformalar
+* Online test tizimlari
+* AI tutor sistemalari
+
+bilan integratsiya qilish imkoniyati bo‘lsin.
+
+Quyidagilarni professional tarzda ishlab chiqing:
+
+* Full Django project structure
+* Professional folder structure
+* settings.py konfiguratsiyasi
+* urls.py routing
+* views.py logikasi
+* models.py
+* Bootstrap UI design
+* Responsive templates
+* MathJax integratsiyasi
+* SymPy integratsiyasi
+* Formula validation system
+* Correct/Incorrect checker logic
+* Step-by-step verification
+* Graph rendering
+* Clean code architecture
+* Production-level coding style
+* README.md
+* Deployment guide
+* GitHub uchun professional structure
+
+Kodlarni step-by-step yozing.
+Har bir faylni alohida tushuntiring.
+Minimalistik va zamonaviy EdTech/MathTech dizayn ishlating.
+UI oq, ko‘k va binafsha ranglarga asoslangan bo‘lsin.

@@ -1,0 +1,124 @@
+{% extends 'base.html' %}
+
+{% block title %}Yechimni tekshirish — CorrectCheck{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2><i class="bi bi-patch-check"></i> Yechimni tekshirish</h2>
+    <p>Matematik ifodani va javobingizni kiriting yoki bosqichma-bosqich yechimni tekshiring.</p>
+</div>
+
+<div class="card-custom p-4">
+    <form method="post">
+        {% csrf_token %}
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label">Tekshiruv turi</label>
+                <select name="check_type" class="form-select">
+                    <option value="algebra">Algebraik ifoda</option>
+                    <option value="equation">Tenglama</option>
+                    <option value="derivative">Hosila</option>
+                    <option value="integral">Integral</option>
+                </select>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Ifoda</label>
+                <input type="text" name="expression" class="form-control" placeholder="Masalan: x**2 + 2*x + 1" required>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Sizning javobingiz</label>
+                <input type="text" name="user_answer" class="form-control" placeholder="Masalan: (x+1)**2">
+            </div>
+            <div class="col-12">
+                <label class="form-label">Bosqichma-bosqich yechim (ixtiyoriy, har bir qadamni yangi qatorga yozing)</label>
+                <textarea name="steps" class="form-control" rows="4" placeholder="x**2 + 2*x + 1&#10;(x+1)**2"></textarea>
+            </div>
+        </div>
+        <button type="submit" class="btn btn-primary-custom mt-3">
+            <i class="bi bi-check-lg"></i> Tekshirish
+        </button>
+    </form>
+</div>
+
+{% if result %}
+<div class="result-card {% if result.is_correct %}result-correct{% else %}result-incorrect{% endif %}">
+    <div class="text-center">
+        <div class="result-icon">
+            {% if result.is_correct %}
+            <i class="bi bi-check-circle-fill text-success"></i>
+            {% else %}
+            <i class="bi bi-x-circle-fill text-danger"></i>
+            {% endif %}
+        </div>
+        <h4>{% if result.is_correct %}To'g'ri!{% else %}Noto'g'ri{% endif %}</h4>
+    </div>
+
+    {% if result.steps %}
+    <h6 class="mt-3 mb-2"><i class="bi bi-list-ol"></i> Bosqichlar:</h6>
+    {% for step in result.steps %}
+    <div class="step-item {% if result.error_step and forloop.counter == result.error_step %}step-error{% else %}step-correct{% endif %}">
+        <div class="math-display">\({{ step }}\)</div>
+    </div>
+    {% endfor %}
+    {% endif %}
+
+    {% if result.latex_correct %}
+    <div class="mt-3">
+        <strong>To'g'ri javob:</strong>
+        <div class="math-display">\({{ result.latex_correct }}\)</div>
+    </div>
+    {% endif %}
+
+    {% if result.recommendation %}
+    <div class="recommendation-box mt-3">
+        <i class="bi bi-lightbulb"></i> <strong>Tavsiya:</strong> {{ result.recommendation }}
+    </div>
+    {% endif %}
+</div>
+{% endif %}
+
+<div class="card-custom p-4 mt-4">
+    <h6><i class="bi bi-info-circle"></i> Qanday ishlatish:</h6>
+    <ul class="mb-0">
+        <li><code>x**2</code> — x kvadrat</li>
+        <li><code>sqrt(x)</code> — ildiz</li>
+        <li><code>sin(x), cos(x), tan(x)</code> — trigonometrik funksiyalar</li>
+        <li><code>exp(x)</code> — e^x</li>
+        <li><code>log(x)</code> — natural logarifm</li>
+        <li>Tenglama uchun: <code>x**2 - 4 = 0</code></li>
+    </ul>
+</div>
+
+<div class="card-custom p-4 mt-4">
+    <h6><i class="bi bi-lightbulb"></i> Namunalar (10 ta):</h6>
+    <div class="table-responsive">
+        <table class="table table-sm table-bordered mb-0">
+            <thead class="table-light">
+                <tr><th>#</th><th>Turi</th><th>Ifoda</th><th>Javob</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>1</td><td>Algebra</td><td><code>x**2 + 2*x + 1</code></td><td><code>(x+1)**2</code></td></tr>
+                <tr><td>2</td><td>Algebra</td><td><code>(a+b)**2</code></td><td><code>a**2 + 2*a*b + b**2</code></td></tr>
+                <tr><td>3</td><td>Algebra</td><td><code>x**2 - 9</code></td><td><code>(x-3)*(x+3)</code></td></tr>
+                <tr><td>4</td><td>Tenglama</td><td><code>x**2 - 5*x + 6 = 0</code></td><td><code>2, 3</code></td></tr>
+                <tr><td>5</td><td>Tenglama</td><td><code>2*x + 4 = 0</code></td><td><code>-2</code></td></tr>
+                <tr><td>6</td><td>Hosila</td><td><code>x**3 + 2*x</code></td><td><code>3*x**2 + 2</code></td></tr>
+                <tr><td>7</td><td>Hosila</td><td><code>sin(x)*cos(x)</code></td><td><code>cos(2*x)/2</code> yoki <code>-sin(x)**2 + cos(x)**2</code></td></tr>
+                <tr><td>8</td><td>Integral</td><td><code>2*x + 3</code></td><td><code>x**2 + 3*x</code></td></tr>
+                <tr><td>9</td><td>Integral</td><td><code>cos(x)</code></td><td><code>sin(x)</code></td></tr>
+                <tr><td>10</td><td>Algebra</td><td><code>x**3 - x</code></td><td><code>x*(x-1)*(x+1)</code></td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        if (window.MathJax) {
+            MathJax.typesetPromise();
+        }
+    });
+</script>
+{% endblock %}
